@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ka Luy de Aliaga — Escritora</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230C0B08'/><text y='72' x='50' text-anchor='middle' font-family='Arial,sans-serif' font-size='42' font-weight='700' fill='%23B89A5A'>Kuy</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0C0B08;
+  --bg2: #141310;
+  --cream: #F2EAD9;
+  --cream2: #C8BEA8;
+  --cream3: #8A8070;
+  --gold: #B89A5A;
+  --gold2: #7A6535;
+  --indigo: #3D3A6E;
+  --serif: 'Bricolage Grotesque', system-ui, sans-serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── EDIT MODE (oculto) ── */
+#edit-banner {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: var(--gold);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  text-align: center;
+}
+#edit-banner.on { display: block; }
+[contenteditable="true"] {
+  outline: 1px dashed rgba(184,154,90,0.6);
+  outline-offset: 3px;
+  border-radius: 2px;
+  cursor: text;
+}
+[contenteditable="true"]:focus {
+  outline: 1.5px solid var(--gold);
+  background: rgba(184,154,90,0.05);
+}
+#edit-exit {
+  display: none;
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 998;
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bg2);
+  background: var(--cream);
+  border: none;
+  border-radius: 2px;
+  padding: 0.65rem 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+#edit-exit.on { display: block; }
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  padding: 1.3rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(12,11,8,0.98);
+  border-bottom: 1px solid rgba(184,154,90,0.1);
+  transition: top 0.2s;
+}
+.nav-name {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  color: var(--cream);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream2);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 7rem 2.5rem 5rem;
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid rgba(242,234,217,0.07);
+}
+.hero-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); flex-shrink: 0; }
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 0.92;
+  color: var(--indigo);
+  margin-bottom: 2rem;
+}
+.hero-name em { color: var(--indigo); font-weight: 700; font-style: normal; }
+.hero-alias {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--cream2);
+  margin-bottom: 0.8rem;
+  display: block;
+  letter-spacing: 0.04em;
+}
+.hero-tagline {
+  max-width: 500px;
+  font-size: 0.92rem;
+  color: var(--cream2);
+  line-height: 1.9;
+  margin-bottom: 3.5rem;
+}
+.hero-scroll {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream3);
+}
+.hero-scroll::after { content: ''; display: block; width: 50px; height: 1px; background: var(--gold2); }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 3.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  pointer-events: none;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: rgba(184,154,90,0.2); max-width: 180px; }
+
+/* ── WORKS ── */
+.works {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 2.5rem;
+  border-bottom: 1px solid rgba(242,234,217,0.07);
+}
+.project-list { list-style: none; }
+.project-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  border-top: 1px solid rgba(242,234,217,0.07);
+  padding: 2rem 0;
+}
+.project-row .work-title, .project-row .work-genre { margin-bottom: 0; }
+
+/* Work info */
+.work-genre {
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+.work-title {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--cream);
+  margin-bottom: 1.2rem;
+}
+
+/* ── ABOUT ── */
+/* ── PUBLISHED BOOKS ── */
+.published {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 2.5rem;
+  border-bottom: 1px solid rgba(242,234,217,0.07);
+}
+.pub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 3rem;
+  margin-top: 1rem;
+}
+.pub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.pub-cover {
+  aspect-ratio: 2/3;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--bg2);
+  box-shadow: 12px 14px 40px rgba(0,0,0,0.5), 3px 3px 0 rgba(184,154,90,0.12);
+}
+.pub-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pub-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.pub-genre {
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.pub-title {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.15;
+}
+.pub-editorial {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  color: var(--cream3);
+  letter-spacing: 0.03em;
+}
+.pub-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(184,154,90,0.15);
+}
+.pub-link {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--cream2);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+  transition: color 0.2s;
+}
+.pub-link:hover { color: var(--gold); }
+.pub-link::before {
+  content: '→';
+  color: var(--gold);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.pub-link-media {
+  color: var(--cream3);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-left: 0.1rem;
+}
+
+.about {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 2.5rem;
+  border-bottom: 1px solid rgba(242,234,217,0.07);
+}
+.about-grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 6rem; align-items: start; }
+.about-sticky { position: sticky; top: 8rem; }
+.about-heading { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 700; line-height: 1.05; color: var(--cream); }
+.about-heading em { color: var(--gold); font-weight: 700; }
+.about-heading-sub { font-family: var(--sans); font-size: 0.85rem; font-weight: 400; color: var(--cream3); margin-top: 1.5rem; display: block; line-height: 1.7; letter-spacing: 0.02em; }
+.about-text { font-size: 0.92rem; color: var(--cream2); line-height: 1.95; }
+.about-text p + p { margin-top: 1.4rem; }
+.about-text strong { color: var(--cream); font-weight: 400; }
+.about-text em { font-weight: 500; color: var(--cream); }
+.pub-list { margin-top: 1.4rem; padding-left: 1rem; border-left: 2px solid rgba(184,154,90,0.25); }
+.pub-list li { font-size: 0.85rem; color: var(--cream3); line-height: 1.7; margin-bottom: 0.35rem; }
+.pub-list li strong { color: var(--cream2); font-weight: 400; }
+
+/* ── CONTACT ── */
+.contact {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 6rem 2.5rem 5rem;
+}
+.contact-heading { font-family: var(--serif); font-size: clamp(2.2rem, 6vw, 4.5rem); font-weight: 600; color: var(--cream); margin-bottom: 1rem; }
+.contact-sub { font-size: 0.9rem; color: var(--cream2); margin-bottom: 3rem; max-width: 420px; margin-left: auto; margin-right: auto; line-height: 1.8; }
+.contact-link {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--bg); text-decoration: none;
+  padding: 0.9rem 2rem;
+  background: var(--gold); border: 1px solid var(--gold); border-radius: 2px;
+  font-weight: 500; transition: all 0.3s;
+}
+.contact-link:hover { background: #C8AA68; border-color: #C8AA68; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid rgba(242,234,217,0.07);
+  padding: 1.8rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--gold2);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── FADE IN ── */
+.fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.fade-in.visible { opacity: 1; transform: none; }
+
+/* ── MOBILE ── */
+@media (max-width: 700px) {
+  nav { padding: 1.1rem 1.3rem; }
+  .nav-links { display: none; }
+  .hero { padding: 5.5rem 1.3rem 3.5rem; }
+  .works, .about, .contact { padding: 3.5rem 1.3rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about-sticky { position: static; }
+  footer { flex-direction: column; gap: 0.4rem; text-align: center; }
+  #edit-toggle { bottom: 1rem; right: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="edit-banner">✏️ Modo edición activo — haz clic en cualquier texto para editarlo</div>
+<button id="edit-exit" onclick="toggleEdit()">✓ Salir de edición</button>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-name">Ka Luy de Aliaga</a>
+  <ul class="nav-links">
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#publicados">Publicados</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <span class="hero-eyebrow">Portafolio literario · 2026</span>
+  <h1 class="hero-name">Ka<br>Luy<br>de Aliaga</h1>
+  <span class="hero-alias" data-editable>K. Luy de Aliaga · Kuy · Ka</span>
+  <p class="hero-tagline" data-editable>Magíster en Escritura Creativa · Narradora, poeta y redactora creativa.</p>
+  <div class="hero-scroll" style="display:none;">Proyectos</div>
+</header>
+
+<!-- PROYECTOS 2027 -->
+<section class="works" id="proyectos">
+  <p class="section-label">Proyectos 2027</p>
+  <ul class="project-list">
+    <li class="project-row fade-in">
+      <h2 class="work-title">Sudapalabras</h2>
+      <span class="work-genre">No ficción</span>
+    </li>
+    <li class="project-row fade-in">
+      <h2 class="work-title">Barrer el Mar</h2>
+      <span class="work-genre">Novela</span>
+    </li>
+  </ul>
+</section>
+
+<!-- PUBLICADOS -->
+<section class="published" id="publicados">
+  <p class="section-label">Publicados</p>
+  <div class="pub-grid">
+
+    <!-- Compórtense (Perú) -->
+    <article class="pub-card fade-in">
+      <div class="pub-cover"><img src="ccs-peru.png" alt="Compórtense como señoritas · Edición Perú"></div>
+      <div class="pub-info">
+        <p class="pub-genre">Novela · Edición Perú</p>
+        <h3 class="pub-title">Compórtense como señoritas</h3>
+        <p class="pub-editorial">Sello Narrar / Paracaídas Editores · Lima, 2019</p>
+        <div class="pub-links">
+          <a class="pub-link" href="https://elcomercio.pe/eldominical/karen-luy-entrevista-noticia-634187-noticia/" target="_blank" rel="noopener">Entrevista <span class="pub-link-media">El Comercio</span></a>
+          <a class="pub-link" href="https://peru21.pe/cultura/karen-luy-aliaga-salir-closet-tarea-dias-483911-noticia" target="_blank" rel="noopener">Entrevista <span class="pub-link-media">Perú21</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Compórtense (Chile - ilustrada) -->
+    <article class="pub-card fade-in">
+      <div class="pub-cover"><img src="ccs-chile.png" alt="Compórtense como señoritas · Edición Chile ilustrada"></div>
+      <div class="pub-info">
+        <p class="pub-genre">Novela ilustrada · Edición Chile</p>
+        <h3 class="pub-title">Compórtense como señoritas</h3>
+        <p class="pub-editorial">Cocorocoq Editoras · Santiago, 2021 · ilustrada por Toto Duarte</p>
+        <div class="pub-links">
+          <a class="pub-link" href="https://hipergrafia.substack.com/p/karen-luy-aliaga-amancay-nahuelpan" target="_blank" rel="noopener">Entrevista <span class="pub-link-media">Hipergrafia</span></a>
+          <a class="pub-link" href="https://www.ojoentinta.com/cocorocoq-editoras-y-una-literatura-para-repensar-la-representacion-de-ninas-mujeres-y-disidencias/" target="_blank" rel="noopener">Reseña <span class="pub-link-media">Ojo en Tinta</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- La Fiesta Postergada -->
+    <article class="pub-card fade-in">
+      <div class="pub-cover"><img src="fiesta-postergada.png" alt="La Fiesta Postergada"></div>
+      <div class="pub-info">
+        <p class="pub-genre">Poesía</p>
+        <h3 class="pub-title">La Fiesta Postergada</h3>
+        <p class="pub-editorial">Editorial Madrepora · Lima, 2025</p>
+        <div class="pub-links">
+          <a class="pub-link" href="https://limaenescena.pe/k-luy-de-aliaga-el-maltrato-en-estos-tiempos-y-en-toda-geografia-es-a-la-identidad/" target="_blank" rel="noopener">Entrevista <span class="pub-link-media">Lima en escena</span></a>
+          <a class="pub-link" href="https://carlosmsotomayor.lamula.pe/2025/09/15/k-luy-de-aliaga-siempre-hay-algo-que-les-parece-que-no-encaja-dentro-del-proceso-hetero-patriarcal/carlossotomayor/" target="_blank" rel="noopener">Entrevista <span class="pub-link-media">Carlos M. Sotomayor</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2472 km al norte -->
+    <article class="pub-card fade-in">
+      <div class="pub-cover"><img src="2472-kilometros.jpg" alt="2472 kilómetros al norte"></div>
+      <div class="pub-info">
+        <p class="pub-genre">Poesía</p>
+        <h3 class="pub-title">2472 kilómetros al norte</h3>
+        <p class="pub-editorial">Paracaídas Editores · Lima, 2015</p>
+        <div class="pub-links">
+          <a class="pub-link" href="https://cronicasdeladiversidad.com/tienda/2472-kilometros-al-norte/" target="_blank" rel="noopener">Ficha editorial <span class="pub-link-media">Crónicas de la Diversidad</span></a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section class="about" id="sobre-mi">
+  <div class="about-grid">
+    <div class="about-sticky">
+      <p class="section-label">Sobre mí</p>
+      <h2 class="about-heading">Narradora,<br>poeta y<br><em>redactora</em><br>creativa.</h2>
+      <span class="about-heading-sub" data-editable>Lima · Buenos Aires<br>Poesía, narrativa,<br>no ficción.</span>
+    </div>
+    <div class="about-text fade-in">
+      <p data-editable><strong>K. Luy de Aliaga</strong> (Kuy o simplemente Ka) es Magíster en Escritura Creativa de la UNTREF y Licenciada en Publicidad de la UPC. En 2004 estudió en la Escuela de Escritura Creativa de la CCPUCP con Iván Thays y Alonso Cueto.</p>
+      <p data-editable>Finalista de la Bienal Nacional de Cuento Copé 2016 con el relato «Conquiliología». Su novela <em>Compórtense como señoritas</em> recibió el Premio CD al Mejor Libro LGTBIQ+ del año.</p>
+      <p>Tiene textos publicados en distintas antologías y revistas:</p>
+      <ul class="pub-list">
+        <li><strong>Un mundo raro</strong> · Editorial Dos Bigotes, España — 2024</li>
+        <li><strong>La groupie literaria</strong> · Revista El Ansia, Argentina — 2023</li>
+        <li><strong>El acento en la diferencia</strong> · Campo Letrado, Perú — 2022</li>
+        <li><strong>21 relatos sobre mujeres que lucharon por la independencia del Perú</strong> · Petroperú — 2021</li>
+        <li><strong>Durará este encierro</strong> · Cocodrilo Ediciones — 2020</li>
+        <li><strong>Liberoamericanas</strong> · Liberoamérica — 2018 / 2019</li>
+        <li><strong>Sexo al Cubo</strong> · Editores Altazor — 2017</li>
+        <li><strong>Voces para Lilith</strong> · Estruendomudo — 2011</li>
+        <li><strong>Ínsula Barataria</strong></li>
+        <li><strong>Sin tijeras no hay verso</strong></li>
+      </ul>
+      <p style="margin-top:1.4rem;" data-editable>Su obra ha sido traducida al <strong>inglés</strong> en <em>The Offing</em> (EEUU, 2021, traducción de Anna Vilner), al <strong>portugués</strong> en la <em>Revista Parênteses</em> (Brasil) y al <strong>francés</strong> por Aliados Literarios (Paris). Recientemente tradujo íntegramente su novela <em>Compórtense como señoritas</em> al inglés para presentarla en medios y concursos internacionales.</p>
+      <p data-editable>Actualmente trabaja como redactora creativa freelance y en proyectos de gestión cultural. Ha sido gestora cultural del Stand Peruano en la Feria Internacional del Libro de Buenos Aires (FILBA) para el Ministerio de Cultura del Perú y la Embajada del Perú en Argentina durante 2023, 2024 y 2025.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <h2 class="contact-heading" data-editable>Conversemos.</h2>
+  <p class="contact-sub" data-editable>Para prensa, propuestas editoriales o proyectos culturales, escríbeme.</p>
+  <a href="mailto:luy.de.aliaga@gmail.com" class="contact-link">✉ luy.de.aliaga@gmail.com</a>
+</section>
+
+<footer>
+  <span>Ka Luy de Aliaga · Escritora</span>
+  <span>Lima · Buenos Aires · 2026</span>
+</footer>
+
+<!-- GoatCounter: analytics de visitas y clics. Gratis, sin límites.
+     Pasos: 1) Creá cuenta en goatcounter.com  2) Tu "code" es el subdominio que elegiste
+     3) Reemplaza TU-CODIGO acá abajo con ese subdominio (ej: "ka-portfolio") -->
+<script data-goatcounter="https://kaluydealiaga.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script>
+/* ─── ANALYTICS ──────────────────────────────────────────────── */
+function trackEvent(path, title) {
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path, title });
+  }
+}
+
+/* ─── EDIT MODE — password secreto: PIKA2026 ────────────────────
+   Escribilo en el teclado desde cualquier parte de la página.
+   No hay ningún botón visible. Solo vos lo sabés.
+────────────────────────────────────────────────────────────── */
+let editMode = false;
+let keyBuffer = '';
+const SECRET = 'PIKA2026';
+const editables = document.querySelectorAll('[data-editable]');
+
+document.addEventListener('keydown', e => {
+  if (e.target.isContentEditable) return;
+  keyBuffer += e.key;
+  if (keyBuffer.length > SECRET.length) keyBuffer = keyBuffer.slice(-SECRET.length);
+  if (keyBuffer === SECRET) { keyBuffer = ''; toggleEdit(); }
+});
+
+function toggleEdit() {
+  editMode = !editMode;
+  const banner = document.getElementById('edit-banner');
+  const exitBtn = document.getElementById('edit-exit');
+  const nav = document.getElementById('main-nav');
+  editables.forEach(el => { el.contentEditable = editMode ? 'true' : 'false'; });
+  banner.classList.toggle('on', editMode);
+  exitBtn.classList.toggle('on', editMode);
+  nav.style.top = editMode ? '30px' : '';
+  if (editMode) exitBtn.onclick = toggleEdit;
+}
+
+/* ─── FADE IN ────────────────────────────────────────────────── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
